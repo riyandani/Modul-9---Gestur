@@ -20,10 +20,10 @@ class Captcha extends StatefulWidget {
 class _CaptchaState extends State<Captcha> {
   var random = Random();
   var stokWarna = {
-    'merah': Color(0x89ec1c1c),
-    'hijau': Color(0x8922b900),
-    'biru': Color(0x890088b9),
-    'hitam': Color(0x89000000),
+    'merah': const Color(0x89ec1c1c),
+    'hijau': const Color(0x8922b900),
+    'biru': const Color(0x890088b9),
+    'hitam': const Color(0x89000000),
   };
   int jumlahTitikMaks = 10;
   double ukuranTitik = 6;
@@ -52,7 +52,7 @@ class _CaptchaState extends State<Captcha> {
               painter: CaptchaPainter(daftarTitik),
             ),
           )),
-          Text(
+          const Text(
             'Koordinat sentuh: ',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 20, height: 2),
@@ -99,14 +99,14 @@ class CaptchaPainter extends CustomPainter {
     var catBingkai = Paint()
       ..color = const Color(0xFF000000)
       ..style = PaintingStyle.stroke;
-    canvas.drawRect(Offset(0, 0) & Size(size.width, size.height), catBingkai);
+    canvas.drawRect(const Offset(0, 0) & Size(size.width, size.height), catBingkai);
 
-    daftarTitik.forEach((element) {
+    for (var element in daftarTitik) {
       canvas.drawCircle(Offset(element['x'], element['y']), element['ukuran'],
           element['cat']);
-    });
+    }
   }
 
   @override
-  bool shouldRepaint(CustomPainter oldDelegate) => false;
+  bool shouldRepaint(CustomPainter oldDelegate) => true;
 }

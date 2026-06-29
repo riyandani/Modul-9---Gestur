@@ -42,7 +42,7 @@ class MyHomePage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => HalamanDua()),
+                    builder: (context) => const HalamanDua()),
               );
             }),
           ],
